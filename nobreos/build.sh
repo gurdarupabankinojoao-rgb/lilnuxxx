@@ -41,7 +41,6 @@ ln -s /usr/lib/systemd/system/sddm.service "$S/display-manager.service"
 ln -s /usr/lib/systemd/system/graphical.target "$S/default.target"
 ln -s ../nobre-live.service "$S/multi-user.target.wants/"
 
-ln -s /usr/lib/systemd/system/lactd.service "$S/multi-user.target.wants/"
 sed -i 's/Arch Linux install medium/NobreOS - testar sem instalar/g' "$P"/efiboot/loader/entries/*.conf "$P"/syslinux/*.cfg
 cat >> "$P/profiledef.sh" <<'FIM'
 iso_name="nobreos"
