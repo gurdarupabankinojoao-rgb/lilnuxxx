@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Modo Jogo
+Exec=/usr/local/bin/nobre-vigia alternar
+Icon=input-gaming

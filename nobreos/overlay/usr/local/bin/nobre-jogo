@@ -1,0 +1,34 @@
+#!/bin/bash
+# Chamado pelo GameMode quando um jogo abre (inicio) e fecha (fim)
+d="${XDG_RUNTIME_DIR:-/tmp}"
+temp(){ # maior temperatura da CPU, em graus
+  local max=0 h v f
+  for h in /sys/class/hwmon/hwmon*; do
+    case "$(cat $h/name 2>/dev/null)" in coretemp|k10temp|zenpower) ;; *) continue ;; esac
+    for f in $h/temp*_input; do v=$(cat $f 2>/dev/null || echo 0); (( v/1000 > max )) && max=$((v/1000)); done
+  done
+  echo $max
+}
+case "$1" in
+  inicio)
+    powerprofilesctl get > "$d/nobre-perfil" 2>/dev/null
+    powerprofilesctl set performance 2>/dev/null
+    balooctl6 suspend >/dev/null 2>&1
+    "$0" vigia >/dev/null 2>&1 & echo $! > "$d/nobre-vigia" ;;
+  vigia)
+    quente=0
+    while sleep 5; do
+      t=$(temp)
+      if (( t >= 90 && quente == 0 )); then
+        powerprofilesctl set balanced; quente=1
+        notify-send "PC quente (${t}°C)" "Reduzi o desempenho para proteger o computador."
+      elif (( t < 80 && quente == 1 )); then
+        powerprofilesctl set performance; quente=0
+      fi
+    done ;;
+  fim)
+    kill "$(cat "$d/nobre-vigia" 2>/dev/null)" 2>/dev/null
+    powerprofilesctl set "$(cat "$d/nobre-perfil" 2>/dev/null || echo balanced)" 2>/dev/null
+    balooctl6 resume >/dev/null 2>&1 ;;
+esac
+exit 0

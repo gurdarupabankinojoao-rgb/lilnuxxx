@@ -1,0 +1,33 @@
+#!/bin/bash
+# Turbo moderado: só usa o limite de energia que o fabricante permite, sem mexer em voltagem
+pausar="cups.service cups.socket snapper-cleanup.timer fstrim.timer packagekit.service"
+parados=""
+for u in $pausar; do systemctl is-active -q $u && parados="$parados $u" && systemctl stop $u; done
+amd=$(for h in /sys/class/drm/card*/device/hwmon/hwmon*; do [ -w $h/power1_cap ] && [ -r $h/power1_cap_max ] && echo $h && break; done)
+nv=""; command -v nvidia-smi >/dev/null && nv=$(nvidia-smi --query-gpu=power.default_limit,power.max_limit --format=csv,noheader,nounits -i 0 2>/dev/null)
+[ -n "$amd" ] && original=$(cat $amd/power1_cap)
+[[ $nv =~ ^[0-9] ]] || nv=""
+potencia(){ # max | normal
+  if [ -n "$amd" ]; then [ $1 = max ] && cat $amd/power1_cap_max > $amd/power1_cap || echo $original > $amd/power1_cap; fi
+  if [ -n "$nv" ]; then IFS=', ' read -r def max <<< "$nv"; [ $1 = max ] && nvidia-smi -i 0 -pl $max || nvidia-smi -i 0 -pl $def; fi
+}
+fim(){ potencia normal; [ -n "$parados" ] && systemctl start $parados; }
+trap fim EXIT
+trap exit TERM INT
+estado=normal
+while true; do
+  cpu=0; gpu=0
+  for h in /sys/class/hwmon/hwmon*; do
+    case $(cat $h/name) in
+      k10temp|coretemp) cpu=$(( $(cat $h/temp1_input) / 1000 ));;
+      amdgpu) gpu=$(( $(cat $h/temp1_input) / 1000 ));;
+    esac
+  done
+  [ -n "$nv" ] && gpu=$(nvidia-smi -i 0 --query-gpu=temperature.gpu --format=csv,noheader)
+  # sem leitura de temperatura, não acelera
+  if (( gpu == 0 || gpu >= 80 || cpu >= 88 )); then novo=normal
+  elif (( gpu <= 72 && cpu <= 80 )); then novo=max
+  else novo=$estado; fi
+  [ $novo != $estado ] && potencia $novo && estado=$novo
+  sleep 3 & wait $!
+done

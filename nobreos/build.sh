@@ -36,11 +36,13 @@ ln -s /usr/share/zoneinfo/America/Sao_Paulo "$A/etc/localtime"
 
 S="$A/etc/systemd/system"
 mkdir -p "$S/multi-user.target.wants" "$S/sysinit.target.wants"
-for u in NetworkManager bluetooth; do ln -s "/usr/lib/systemd/system/$u.service" "$S/multi-user.target.wants/"; done
+for u in NetworkManager bluetooth lactd; do ln -s "/usr/lib/systemd/system/$u.service" "$S/multi-user.target.wants/"; done
 ln -s /usr/lib/systemd/system/sddm.service "$S/display-manager.service"
 ln -s /usr/lib/systemd/system/graphical.target "$S/default.target"
 ln -s ../nobre-live.service "$S/multi-user.target.wants/"
 
+ln -s /usr/lib/systemd/system/lactd.service "$S/multi-user.target.wants/"
+sed -i 's/Arch Linux install medium/NobreOS - testar sem instalar/g' "$P"/efiboot/loader/entries/*.conf "$P"/syslinux/*.cfg
 cat >> "$P/profiledef.sh" <<'FIM'
 iso_name="nobreos"
 iso_label="NOBREOS_$(date +%Y%m)"
@@ -50,9 +52,15 @@ airootfs_image_tool_options=('-comp' 'zstd' '-Xcompression-level' '15' '-b' '1M'
 file_permissions=(
   ["/etc/shadow"]="0:0:400"
   ["/usr/local/bin/nobre-central"]="0:0:755"
+  ["/usr/local/bin/nobre-visual"]="0:0:755"
+  ["/usr/local/bin/nobre-jogo"]="0:0:755"
   ["/usr/local/sbin/nobre-helper"]="0:0:755"
   ["/usr/local/sbin/nobre-live"]="0:0:755"
   ["/usr/local/sbin/nobre-pos"]="0:0:755"
+  ["/usr/local/bin/nobre-visual"]="0:0:755"
+  ["/usr/local/bin/nobre-primeiro"]="0:0:755"
+  ["/usr/local/bin/nobre-vigia"]="0:0:755"
+  ["/usr/local/sbin/nobre-turbo"]="0:0:755"
 )
 FIM
 mkarchiso -v -r -w /tmp/work -o /w/saida "$P"

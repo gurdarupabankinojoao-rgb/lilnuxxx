@@ -1,0 +1,20 @@
+#!/bin/bash
+# Liga o Modo Jogo quando um jogo abre e desfaz quando fecha
+manual="$XDG_RUNTIME_DIR/nobre-jogo"
+if [ "$1" = alternar ]; then
+  if [ -e "$manual" ]; then rm "$manual"; t=desligado; else touch "$manual"; t=ligado; fi
+  notify-send "Modo Jogo $t"; exit
+fi
+ativo=0; antes=balanced
+restaurar(){ [ $ativo = 1 ] || return 0; systemctl stop nobre-turbo; powerprofilesctl set "$antes"; balooctl6 resume; ativo=0; }
+trap restaurar EXIT
+trap exit TERM INT HUP
+while sleep 5; do
+  if [ -e "$manual" ] || pgrep -f 'SteamLaunch AppId=' >/dev/null || gamemoded -s 2>/dev/null | grep -q 'is active'; then
+    if [ $ativo = 0 ]; then
+      antes=$(powerprofilesctl get); ativo=1
+      powerprofilesctl set performance || true
+      balooctl6 suspend; systemctl start nobre-turbo
+    fi
+  else restaurar; fi
+done

@@ -11,3 +11,5 @@ firefox firefox-i18n-pt-br vlc vlc-plugins-all
 steam gamemode lib32-gamemode mangohud lib32-mangohud gamescope
 snapper snap-pac grub-btrfs inotify-tools btrfs-assistant
 python-pyqt6 calamares
+lact qt6-tools libnotify
+lact libnotify

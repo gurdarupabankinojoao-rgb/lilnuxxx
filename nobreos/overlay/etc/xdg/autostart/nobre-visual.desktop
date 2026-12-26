@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Visual NobreOS
+Exec=/usr/local/bin/nobre-visual primeira
+X-KDE-autostart-phase=2

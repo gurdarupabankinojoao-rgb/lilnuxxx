@@ -1,0 +1,4 @@
+[Unit]
+Description=Turbo do Modo Jogo
+[Service]
+ExecStart=/usr/local/sbin/nobre-turbo

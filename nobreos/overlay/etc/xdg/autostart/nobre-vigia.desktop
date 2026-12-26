@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Vigia do Modo Jogo
+Exec=/usr/local/bin/nobre-vigia
+Icon=input-gaming

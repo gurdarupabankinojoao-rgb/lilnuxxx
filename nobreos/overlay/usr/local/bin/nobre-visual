@@ -1,0 +1,26 @@
+#!/bin/bash
+# Uso: nobre-visual nobre|windows|limpo|primeira
+m="$HOME/.config/nobre-visual-feito"
+estilo="$1"
+if [ "$estilo" = primeira ]; then [ -e "$m" ] && exit 0; estilo=nobre; fi
+base='panels().forEach(function(p){p.remove()});'
+barra='var b=new Panel;b.location="bottom";b.height=48;'
+itens='["org.kde.plasma.kickoff","org.kde.plasma.icontasks","org.kde.plasma.marginsseparator","org.kde.plasma.systemtray","org.kde.plasma.digitalclock"].forEach(function(w){b.addWidget(w)});'
+case "$estilo" in
+  windows) js="$base$barra$itens" ;;
+  limpo) js="$base$barra b.floating=true;b.lengthMode=\"fit\";b.alignment=\"center\";b.hiding=\"dodgewindows\";$itens" ;;
+  nobre) js="$base var t=new Panel;t.location=\"top\";t.height=30;t.floating=true;[\"org.kde.plasma.appmenu\",\"org.kde.plasma.panelspacer\",\"org.kde.plasma.digitalclock\",\"org.kde.plasma.panelspacer\",\"org.kde.plasma.systemtray\"].forEach(function(w){t.addWidget(w)});var b=new Panel;b.location=\"bottom\";b.height=56;b.floating=true;b.lengthMode=\"fit\";b.alignment=\"center\";b.addWidget(\"org.kde.plasma.kickoff\");b.addWidget(\"org.kde.plasma.icontasks\");" ;;
+  *) exit 2 ;;
+esac
+for i in $(seq 30); do
+  if busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$js" >/dev/null 2>&1; then
+    if [ "$1" = primeira ]; then
+      plasma-apply-colorscheme BreezeDark
+      plasma-apply-colorscheme --accent-color "#fca311"
+      plasma-apply-wallpaperimage /usr/share/wallpapers/nobre.svg
+    fi
+    mkdir -p "$HOME/.config"; touch "$m"; exit 0
+  fi
+  sleep 1
+done
+exit 1

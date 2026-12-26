@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-id nobre >/dev/null 2>&1 || useradd -m -G wheel nobre
+id nobre >/dev/null 2>&1 || useradd -m -G wheel,gamemode nobre
 passwd -d nobre
 echo '%wheel ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/nobre-live
 mkdir -p /etc/sddm.conf.d /etc/polkit-1/rules.d /home/nobre/Desktop /home/nobre/.config
