@@ -1,0 +1,18 @@
+name: Gerar ISO
+on:
+  workflow_dispatch:
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          docker run --privileged -v "$PWD/nobreos:/w" -w /w archlinux:latest bash /w/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NobreOS-ISO
+          path: nobreos/saida/*.iso
+          compression-level: 0
+          if-no-files-found: error
