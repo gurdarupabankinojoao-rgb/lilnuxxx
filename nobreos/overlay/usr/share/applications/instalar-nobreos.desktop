@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar NobreOS
+Exec=sh -c "sudo -E calamares"
+Icon=drive-harddisk
+Categories=System;

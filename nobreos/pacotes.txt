@@ -1,0 +1,13 @@
+base linux linux-lts linux-firmware mkinitcpio mkinitcpio-archiso syslinux memtest86+ memtest86+-efi
+intel-ucode amd-ucode btrfs-progs dosfstools e2fsprogs ntfs-3g grub efibootmgr os-prober sudo
+networkmanager rsync squashfs-tools zram-generator power-profiles-daemon pciutils archlinux-keyring
+mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon vulkan-intel lib32-vulkan-intel vulkan-nouveau intel-media-driver
+plasma-desktop plasma-workspace kwin xorg-xwayland sddm sddm-kcm systemsettings plasma-nm plasma-pa
+bluedevil bluez powerdevil kscreen kde-gtk-config breeze-gtk polkit-kde-agent plasma-systemmonitor
+plasma-firewall ufw print-manager cups
+dolphin konsole kate ark okular gwenview spectacle kcalc partitionmanager discover flatpak
+pipewire pipewire-pulse pipewire-alsa wireplumber noto-fonts noto-fonts-emoji
+firefox firefox-i18n-pt-br vlc vlc-plugins-all
+steam gamemode lib32-gamemode mangohud lib32-mangohud gamescope
+snapper snap-pac grub-btrfs inotify-tools btrfs-assistant
+python-pyqt6 calamares

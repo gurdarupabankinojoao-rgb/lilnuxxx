@@ -1,0 +1,19 @@
+componentName: nobreos
+strings:
+  productName: NobreOS
+  shortProductName: NobreOS
+  version: "0.2"
+  shortVersion: "0.2"
+  versionedName: NobreOS 0.2
+  shortVersionedName: NobreOS 0.2
+  bootloaderEntryName: NobreOS
+images:
+  productIcon: logo.svg
+  productLogo: logo.svg
+style:
+  SidebarBackground: "#14213d"
+  SidebarText: "#ffffff"
+  SidebarTextCurrent: "#14213d"
+  SidebarBackgroundCurrent: "#fca311"
+slideshow: show.qml
+slideshowAPI: 2

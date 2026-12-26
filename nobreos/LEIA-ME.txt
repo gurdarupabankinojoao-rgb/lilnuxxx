@@ -1,0 +1,22 @@
+NobreOS 0.2 (base Arch Linux, KDE Plasma)
+Este ZIP é a receita. A ISO é gerada a partir dele. Use um repositório NOVO.
+
+GERAR A ISO
+1. Em github.com, crie um repositório público.
+2. Extraia o ZIP e envie TODO o conteúdo de dentro da pasta nobreos.
+   Se a pasta .github não subir: Add file > Create new file,
+   nome .github/workflows/iso.yml, e cole o conteúdo do arquivo.
+3. Aba Actions > Gerar ISO > Run workflow.
+4. Baixe "NobreOS-ISO" quando ficar verde. Se falhar, copie as últimas linhas do erro.
+
+PENDRIVE
+balenaEtcher, ou Rufus em modo DD (8 GB ou mais; apaga o pendrive).
+Desative o Secure Boot na BIOS. Teste antes de instalar.
+
+INSTALAR
+Ícone "Instalar NobreOS". Conecte a internet. Faça backup antes.
+Deixe o sistema de arquivos em Btrfs: as cópias de segurança dependem dele.
+
+SE UMA ATUALIZAÇÃO QUEBRAR
+No menu de boot, abra "NobreOS snapshots", escolha uma cópia anterior
+e restaure pelo Btrfs Assistant.

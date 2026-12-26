@@ -1,0 +1,9 @@
+[Unit]
+Description=Usuario da sessao de teste
+ConditionPathExists=/run/archiso
+Before=display-manager.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nobre-live
+[Install]
+WantedBy=multi-user.target

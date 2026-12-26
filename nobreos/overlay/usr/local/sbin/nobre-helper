@@ -1,0 +1,21 @@
+#!/bin/bash
+# Roda como administrador; só aceita as ações abaixo
+set -e
+nome_ok(){ [[ $1 =~ ^[a-z0-9][a-z0-9@._+-]*$ ]] || { echo "Nome de pacote inválido."; exit 2; }; }
+case "$1" in
+  atualizar) pacman -Syu --noconfirm; flatpak update -y ;;
+  instalar) nome_ok "$2"; pacman -Syu --noconfirm --needed -- "$2" ;;
+  remover) nome_ok "$2"; pacman -Rs --noconfirm -- "$2" ;;
+  nvidia)
+    lspci | grep -Ei 'vga|3d' | grep -qi nvidia || { echo "Nenhuma placa NVIDIA encontrada."; exit 1; }
+    echo "Este driver serve para GeForce GTX 16, RTX e mais novas."
+    pacman -Syu --noconfirm --needed nvidia-open-dkms nvidia-utils lib32-nvidia-utils linux-headers linux-lts-headers
+    echo "Reinicie o computador." ;;
+  heroic) flatpak install -y flathub com.heroicgameslauncher.hgl ;;
+  lutris) flatpak install -y flathub net.lutris.Lutris ;;
+  bottles) flatpak install -y flathub com.usebottles.bottles ;;
+  discord) flatpak install -y flathub com.discordapp.Discord ;;
+  obs) flatpak install -y flathub com.obsproject.Studio ;;
+  *) exit 2 ;;
+esac
+echo "Concluído."

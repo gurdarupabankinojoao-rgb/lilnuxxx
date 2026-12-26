@@ -1,0 +1,19 @@
+pkgname=calamares
+pkgver=3.4.2
+pkgrel=1
+pkgdesc="Instalador grafico"
+arch=('x86_64')
+url="https://calamares.io"
+license=('GPL-3.0-or-later')
+depends=(boost-libs kconfig kcoreaddons ki18n kiconthemes kpmcore libpwquality polkit-qt6 python
+         python-jsonschema python-yaml qt6-svg qt6-declarative solid squashfs-tools rsync yaml-cpp)
+makedepends=(boost extra-cmake-modules git ninja cmake qt6-tools qt6-translations)
+source=("git+https://codeberg.org/Calamares/calamares.git#tag=v$pkgver")
+sha256sums=('SKIP')
+build() {
+  cmake -S calamares -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release -DWITH_QT6=ON -DINSTALL_CONFIG=ON -DBUILD_TESTING=OFF \
+    -DSKIP_MODULES="webview interactiveterminal dracut dracutlukscfg dummycpp dummyprocess dummypython"
+  cmake --build build
+}
+package() { DESTDIR="$pkgdir" cmake --install build; }

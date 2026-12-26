@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Central Nobre
+Exec=/usr/local/bin/nobre-central
+Icon=preferences-system
+Categories=System;

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+id nobre >/dev/null 2>&1 || useradd -m -G wheel nobre
+passwd -d nobre
+echo '%wheel ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/nobre-live
+mkdir -p /etc/sddm.conf.d /etc/polkit-1/rules.d /home/nobre/Desktop /home/nobre/.config
+printf '[Autologin]\nUser=nobre\nSession=plasma\n' > /etc/sddm.conf.d/live.conf
+echo 'polkit.addRule(function(a,s){if(s.isInGroup("wheel"))return polkit.Result.YES;});' > /etc/polkit-1/rules.d/49-live.rules
+echo 'XDG_DESKTOP_DIR="$HOME/Desktop"' > /home/nobre/.config/user-dirs.dirs
+install -m755 /usr/share/applications/instalar-nobreos.desktop /home/nobre/Desktop/
+chown -R nobre: /home/nobre

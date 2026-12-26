@@ -1,0 +1,23 @@
+#!/bin/bash
+# Ajustes dentro do sistema recém-instalado
+set -e
+if [ "$1" = kernel ]; then
+  rm -f /etc/mkinitcpio.conf.d/archiso.conf
+  for d in /usr/lib/modules/*/; do
+    k=$(cat "$d/pkgbase")
+    install -Dm644 "$d/vmlinuz" "/boot/vmlinuz-$k"
+    printf 'ALL_kver="/boot/vmlinuz-%s"\nPRESETS=(default)\ndefault_image="/boot/initramfs-%s.img"\n' "$k" "$k" > "/etc/mkinitcpio.d/$k.preset"
+  done
+  exit 0
+fi
+mkinitcpio -P
+pacman-key --init
+pacman-key --populate archlinux
+if [ "$(findmnt -no FSTYPE /)" = btrfs ]; then snapper --no-dbus -c root create-config /; fi
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+systemctl enable ufw fstrim.timer grub-btrfsd snapper-cleanup.timer power-profiles-daemon cups.socket
+sed -i 's/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR="NobreOS"/; /GRUB_DISABLE_OS_PROBER/d' /etc/default/grub
+echo 'GRUB_DISABLE_OS_PROBER=false' >> /etc/default/grub
+rm -f /etc/systemd/system/nobre-live.service /etc/systemd/system/multi-user.target.wants/nobre-live.service \
+  /usr/local/sbin/nobre-live /usr/share/applications/instalar-nobreos.desktop
+pacman -Rns --noconfirm calamares mkinitcpio-archiso
