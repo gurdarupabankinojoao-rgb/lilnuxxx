@@ -1,0 +1,10 @@
+[General]
+count=1
+rules=1
+
+[1]
+Description=Jogos da Steam em tela cheia
+wmclass=steam_app_
+wmclassmatch=2
+fullscreen=true
+fullscreenrule=2
